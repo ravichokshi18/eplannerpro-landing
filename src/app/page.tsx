@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Calendar,
   Users,
@@ -89,30 +90,24 @@ export default function LandingPage() {
               transition={{ delay: 0.1 }}
               className="hidden md:flex items-center gap-8"
             >
-              <a
-                href="#features"
+              <Link
+                href="/features"
                 className="text-muted hover:text-foreground transition-colors"
               >
                 Features
-              </a>
-              <a
-                href="#how-it-works"
+              </Link>
+              <Link
+                href="/about"
                 className="text-muted hover:text-foreground transition-colors"
               >
-                How It Works
-              </a>
-              <a
-                href="#testimonials"
-                className="text-muted hover:text-foreground transition-colors"
-              >
-                Testimonials
-              </a>
-              <a
-                href="#contact"
+                About
+              </Link>
+              <Link
+                href="/contact"
                 className="text-muted hover:text-foreground transition-colors"
               >
                 Contact
-              </a>
+              </Link>
             </motion.div>
 
             {/* Right Side */}
@@ -123,13 +118,13 @@ export default function LandingPage() {
               className="flex items-center gap-4"
             >
               <ThemeToggle />
-              <AnimatedLink
-                href="#demo"
-                className="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-primary-light text-white rounded-full font-medium shadow-lg shadow-primary/25"
+              <Link
+                href="/demo"
+                className="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-primary-light text-white rounded-full font-medium shadow-lg shadow-primary/25 hover:scale-105 transition-transform"
               >
                 Request Demo
                 <AnimatedArrow />
-              </AnimatedLink>
+              </Link>
             </motion.div>
           </div>
         </div>
@@ -181,7 +176,7 @@ export default function LandingPage() {
                 className="flex flex-col sm:flex-row gap-4"
               >
                 <AnimatedLink
-                  href="#demo"
+                  href="/demo"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary to-accent text-white rounded-full font-semibold text-lg shadow-xl shadow-primary/30"
                 >
                   Request Demo
@@ -810,22 +805,41 @@ export default function LandingPage() {
                 Comprehensive meeting management for trade shows and conferences.
                 Stop juggling, start connecting.
               </p>
-              <div className="flex gap-4">
+              <div className="flex gap-4 mb-6">
                 {[
-                  { icon: Linkedin, href: "#" },
-                  { icon: Twitter, href: "#" },
-                  { icon: Instagram, href: "#" },
-                  { icon: Facebook, href: "#" },
+                  { icon: Linkedin, href: "https://www.linkedin.com/company/eplannerpro/" },
+                  { icon: Twitter, href: "https://www.twitter.com/eplannerpro" },
+                  { icon: Instagram, href: "https://www.instagram.com/eplannerpro" },
+                  { icon: Facebook, href: "https://www.facebook.com/eplannerpro" },
                 ].map((social, i) => (
                   <motion.a
                     key={i}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileHover={{ scale: 1.1, y: -2 }}
                     className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center hover:border-primary/50 transition-colors"
                   >
                     <social.icon className="w-5 h-5 text-muted" />
                   </motion.a>
                 ))}
+              </div>
+              {/* Certification Badges */}
+              <div className="flex items-center gap-4">
+                <Image
+                  src="/iso27001.png"
+                  alt="ISO 27001 Certified"
+                  width={60}
+                  height={60}
+                  className="h-12 w-auto opacity-80 hover:opacity-100 transition-opacity"
+                />
+                <Image
+                  src="/gdpr.png"
+                  alt="GDPR Compliant"
+                  width={60}
+                  height={80}
+                  className="h-12 w-auto opacity-80 hover:opacity-100 transition-opacity"
+                />
               </div>
             </div>
 
@@ -908,15 +922,18 @@ export default function LandingPage() {
             <p className="text-sm text-muted">
               &copy; {new Date().getFullYear()} ePlannerPro. All rights reserved.
             </p>
-            <div className="flex gap-6 text-sm text-muted">
-              <a href="#" className="hover:text-foreground transition-colors">
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm text-muted">
+              <a href="https://eplannerpro.com/en-us/eplannerpro-technologies-inc.-privacy-policy?hsLang=en" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
                 Privacy Policy
               </a>
-              <a href="#" className="hover:text-foreground transition-colors">
+              <a href="https://eplannerpro.com/eplannerpro-technologies-inc.-termsandconditions?hsLang=en" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
                 Terms & Conditions
               </a>
-              <a href="#" className="hover:text-foreground transition-colors">
+              <a href="https://eplannerpro.com/legal/cookies-policy?hsLang=en" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
                 Cookies Policy
+              </a>
+              <a href="https://eplannerpro.com/legal/dpa?hsLang=en" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+                DPA
               </a>
             </div>
           </div>
